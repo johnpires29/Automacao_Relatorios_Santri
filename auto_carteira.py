@@ -1,0 +1,506 @@
+import os
+import time
+import zipfile
+import xml.etree.ElementTree as ET
+import openpyxl
+import pyautogui
+
+
+
+# ================= CONFIG =================
+pyautogui.FAILSAFE = True
+pyautogui.PAUSE = 0.2
+
+PATH_ERP = r"C:\Santri\adm.exe"
+BASE_DIR = r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES"
+PATH_MARCAS = r"C:\Users\capital\Desktop\JOHN\2. LISTAS PARA RELATORIOS\MARCAS_SUV_SW.txt"
+# ================= VENDEDORES =================
+
+Vendedores = {
+    "1": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\1. DEBORAH_4612.ods",
+    "2": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\2. NEUBER_4054.ods",
+    "3": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\3. TAYNARA_3385.ods",
+    "4": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\4. EZEQUIEL(CAPITAL ATACADISTA)_4930.ods",
+    "5": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\5. JUSCELIA(VENDEDOR CAPITAL)_3381.ods",
+    "6": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\6. ROGERIO_4931.ods",
+    "7": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\7. MALU_3357.ods",
+    "8": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\8. CUNHA_4928.ods",
+    "9": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\9. THALITA_3706.ods",
+    "10": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\10. PALOMA_4387.ods",
+    "11": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\11. KEMILLY_4874.ods",
+    "12": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\12. GLAUCIA_4932.ods",
+    "14": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\14. CAPITAL_715.ods",
+}
+
+# ================= FUNÇÕES =================
+def manipular_janela_windows(caminho):
+    time.sleep(1)
+    pyautogui.write(caminho)
+    time.sleep(0.5)
+    pyautogui.press('enter')
+    time.sleep(0.5)
+
+def executar():
+    print("🚀 Iniciando ERP...")
+    os.startfile(PATH_ERP)
+    time.sleep(6)
+
+    # LOGIN
+    pyautogui.press('enter')
+    time.sleep(0.8)
+    pyautogui.write("3532")
+    pyautogui.press('tab')
+    pyautogui.write("kelly08")
+    pyautogui.press('enter')
+    time.sleep(6)
+
+    print("📊 Abrindo relatório_1...")
+
+    pyautogui.hotkey('alt', 'r')
+    time.sleep(1)
+    pyautogui.press('C')
+    time.sleep(1)
+    pyautogui.press('enter')
+    time.sleep(1.4)
+
+
+     # RElatorios_Vendedor_1
+    pyautogui.click(x=989, y=266) #Aba_Clientes
+    pyautogui.click(x=998, y=447) #Filtro_Vendedor
+    pyautogui.write("deborah")
+    pyautogui.press('enter', presses=2, interval=0.8)
+    time.sleep(0.8)
+    
+        # PROCESSAR_EXPORTAR
+    pyautogui.hotkey('alt', 'p')
+    time.sleep(4)
+    pyautogui.hotkey('alt', 'h')
+    pyautogui.press('enter')
+    time.sleep(0.6)
+    pyautogui.hotkey('ctrl', 'a')
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    print("Salvando Vendedor_1...")
+    caminho_ods_1 = Vendedores["1"]
+    manipular_janela_windows(caminho_ods_1)
+    time.sleep(0.6)
+    
+    pyautogui.press('enter', presses=2, interval=0.6)
+    time.sleep(0.8)
+    pyautogui.click(x=612, y=241) #Aba_Filtros
+    time.sleep(0.8)
+    pyautogui.click(x=777, y=450) #caixa_Vendedor
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    
+    print("📊 Abrindo relatório_2...")
+    
+         # RElatorios_Vendedor_2     
+    pyautogui.click(x=998, y=447) #Filtro_Vendedor
+    pyautogui.write("neuber")
+    pyautogui.press('enter', presses=2, interval=0.8)
+    time.sleep(1)
+
+    
+        # PROCESSAR_EXPORTAR
+    pyautogui.hotkey('alt', 'p')
+    time.sleep(4)
+    pyautogui.hotkey('alt', 'h')
+    pyautogui.press('enter')
+    time.sleep(0.6)
+    pyautogui.hotkey('ctrl', 'a')
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    print("Salvando Vendedor_2...")
+    caminho_ods_2 = Vendedores["2"]
+    manipular_janela_windows(caminho_ods_2)
+    time.sleep(0.6)
+    
+    pyautogui.press('enter', presses=2, interval=0.6)
+    time.sleep(0.8)
+    pyautogui.click(x=612, y=241) #Aba_Filtros
+    time.sleep(0.8)
+    pyautogui.click(x=777, y=450) #caixa_Vendedor
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    
+    print("📊 Abrindo relatório_3...")
+    
+         # RElatorios_Vendedor_3     
+    pyautogui.click(x=998, y=447) #Filtro_Vendedor
+    pyautogui.write("taynara")
+    pyautogui.press('enter', presses=2, interval=0.8)
+    time.sleep(1)
+
+    
+        # PROCESSAR_EXPORTAR
+    pyautogui.hotkey('alt', 'p')
+    time.sleep(4)
+    pyautogui.hotkey('alt', 'h')
+    pyautogui.press('enter')
+    time.sleep(0.6)
+    pyautogui.hotkey('ctrl', 'a')
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    print("Salvando Vendedor_3...")
+    caminho_ods_3 = Vendedores["3"]
+    manipular_janela_windows(caminho_ods_3)
+    time.sleep(0.6)
+    
+    pyautogui.press('enter', presses=2, interval=0.6)
+    time.sleep(0.8)
+    pyautogui.click(x=612, y=241) #Aba_Filtros
+    time.sleep(0.8)
+    pyautogui.click(x=777, y=450) #caixa_Vendedor
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+
+    print("📊 Abrindo relatório_4...")
+    
+         # RElatorios_Vendedor_4     
+    pyautogui.click(x=998, y=447) #Filtro_Vendedor
+    pyautogui.write("ezequiel oliveira")
+    pyautogui.press('enter', presses=2, interval=0.8)
+    time.sleep(1)
+
+    
+        # PROCESSAR_EXPORTAR
+    pyautogui.hotkey('alt', 'p')
+    time.sleep(4)
+    pyautogui.hotkey('alt', 'h')
+    pyautogui.press('enter')
+    time.sleep(0.6)
+    pyautogui.hotkey('ctrl', 'a')
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    print("Salvando Vendedor_4...")
+    caminho_ods_4 = Vendedores["4"]
+    manipular_janela_windows(caminho_ods_4)
+    time.sleep(0.6)
+    
+    pyautogui.press('enter', presses=2, interval=0.6)
+    time.sleep(0.8)
+    pyautogui.click(x=612, y=241) #Aba_Filtros
+    time.sleep(0.8)
+    pyautogui.click(x=777, y=450) #caixa_Vendedor
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+
+    
+    print("📊 Abrindo relatório_5...")
+    
+         # RElatorios_Vendedor_5     
+    pyautogui.click(x=998, y=447) #Filtro_Vendedor
+    pyautogui.write("juscelia")
+    pyautogui.press('enter', presses=2, interval=0.8)
+    time.sleep(1)
+
+    
+        # PROCESSAR_EXPORTAR
+    pyautogui.hotkey('alt', 'p')
+    time.sleep(4)
+    pyautogui.hotkey('alt', 'h')
+    pyautogui.press('enter')
+    time.sleep(0.6)
+    pyautogui.hotkey('ctrl', 'a')
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    print("Salvando Vendedor_5...")
+    caminho_ods_5 = Vendedores["5"]
+    manipular_janela_windows(caminho_ods_5)
+    time.sleep(0.6)
+    
+    pyautogui.press('enter', presses=2, interval=0.6)
+    time.sleep(0.8)
+    pyautogui.click(x=612, y=241) #Aba_Filtros
+    time.sleep(0.8)
+    pyautogui.click(x=777, y=450) #caixa_Vendedor
+    pyautogui.press('delete')
+    time.sleep(0.6)
+
+  
+    print("📊 Abrindo relatório_6...")
+    
+         # RElatorios_Vendedor_6     
+    pyautogui.click(x=998, y=447) #Filtro_Vendedor
+    pyautogui.write("rogerio leal")
+    pyautogui.press('enter', presses=2, interval=0.8)
+    time.sleep(1)
+
+    
+        # PROCESSAR_EXPORTAR
+    pyautogui.hotkey('alt', 'p')
+    time.sleep(4)
+    pyautogui.hotkey('alt', 'h')
+    pyautogui.press('enter')
+    time.sleep(0.6)
+    pyautogui.hotkey('ctrl', 'a')
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    print("Salvando Vendedor_6...")
+    caminho_ods_6 = Vendedores["6"]
+    manipular_janela_windows(caminho_ods_6)
+    time.sleep(0.6)
+    
+    pyautogui.press('enter', presses=2, interval=0.6)
+    time.sleep(0.8)
+    pyautogui.click(x=612, y=241) #Aba_Filtros
+    time.sleep(0.8)
+    pyautogui.click(x=777, y=450) #caixa_Vendedor
+    pyautogui.press('delete')
+    time.sleep(0.6)  
+    
+
+    
+    print("📊 Abrindo relatório_7...")
+    
+         # RElatorios_Vendedor_7     
+    pyautogui.click(x=998, y=447) #Filtro_Vendedor
+    pyautogui.write("malu")
+    pyautogui.press('enter', presses=2, interval=0.8)
+    time.sleep(1)
+
+    
+        # PROCESSAR_EXPORTAR
+    pyautogui.hotkey('alt', 'p')
+    time.sleep(4)
+    pyautogui.hotkey('alt', 'h')
+    pyautogui.press('enter')
+    time.sleep(0.6)
+    pyautogui.hotkey('ctrl', 'a')
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    print("Salvando Vendedor_7...")
+    caminho_ods_7 = Vendedores["7"]
+    manipular_janela_windows(caminho_ods_7)
+    time.sleep(0.6)
+    
+    pyautogui.press('enter', presses=2, interval=0.6)
+    time.sleep(0.8)
+    pyautogui.click(x=612, y=241) #Aba_Filtros
+    time.sleep(0.8)
+    pyautogui.click(x=777, y=450) #caixa_Vendedor
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    
+    print("📊 Abrindo relatório_8...")
+    
+         # RElatorios_Vendedor_8     
+    pyautogui.click(x=998, y=447) #Filtro_Vendedor
+    pyautogui.write("mateus cunha")
+    pyautogui.press('enter', presses=2, interval=0.8)
+    time.sleep(1)
+
+    
+        # PROCESSAR_EXPORTAR
+    pyautogui.hotkey('alt', 'p')
+    time.sleep(4)
+    pyautogui.hotkey('alt', 'h')
+    pyautogui.press('enter')
+    time.sleep(0.6)
+    pyautogui.hotkey('ctrl', 'a')
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    print("Salvando Vendedor_8...")
+    caminho_ods_8 = Vendedores["8"]
+    manipular_janela_windows(caminho_ods_8)
+    time.sleep(0.6)
+    
+    pyautogui.press('enter', presses=2, interval=0.6)
+    time.sleep(0.8)
+    pyautogui.click(x=612, y=241) #Aba_Filtros
+    time.sleep(0.8)
+    pyautogui.click(x=777, y=450) #caixa_Vendedor
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+   
+    print("📊 Abrindo relatório_9...")
+    
+         # RElatorios_Vendedor_9     
+    pyautogui.click(x=998, y=447) #Filtro_Vendedor
+    pyautogui.write("thalita conceicao")
+    pyautogui.press('enter', presses=2, interval=0.8)
+    time.sleep(1)
+
+    
+        # PROCESSAR_EXPORTAR
+    pyautogui.hotkey('alt', 'p')
+    time.sleep(4)
+    pyautogui.hotkey('alt', 'h')
+    pyautogui.press('enter')
+    time.sleep(0.6)
+    pyautogui.hotkey('ctrl', 'a')
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    print("Salvando Vendedor_9...")
+    caminho_ods_9 = Vendedores["9"]
+    manipular_janela_windows(caminho_ods_9)
+    time.sleep(0.6)
+    
+    pyautogui.press('enter', presses=2, interval=0.6)
+    time.sleep(0.8)
+    pyautogui.click(x=612, y=241) #Aba_Filtros
+    time.sleep(0.8)
+    pyautogui.click(x=777, y=450) #caixa_Vendedor
+    pyautogui.press('delete')
+    time.sleep(0.6) 
+    
+    
+    
+    print("📊 Abrindo relatório_10...")
+    
+         # RElatorios_Vendedor_10     
+    pyautogui.click(x=998, y=447) #Filtro_Vendedor
+    pyautogui.write("paloma jesus")
+    pyautogui.press('enter', presses=2, interval=0.8)
+    time.sleep(1)
+
+    
+        # PROCESSAR_EXPORTAR
+    pyautogui.hotkey('alt', 'p')
+    time.sleep(4)
+    pyautogui.hotkey('alt', 'h')
+    pyautogui.press('enter')
+    time.sleep(0.6)
+    pyautogui.hotkey('ctrl', 'a')
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    print("Salvando Vendedor_10...")
+    caminho_ods_10 = Vendedores["10"]
+    manipular_janela_windows(caminho_ods_10)
+    time.sleep(0.6)
+    
+    pyautogui.press('enter', presses=2, interval=0.6)
+    time.sleep(0.8)
+    pyautogui.click(x=612, y=241) #Aba_Filtros
+    time.sleep(0.8)
+    pyautogui.click(x=777, y=450) #caixa_Vendedor
+    pyautogui.press('delete')
+    time.sleep(0.6) 
+    
+   
+    print("📊 Abrindo relatório_11...")
+    
+         # RElatorios_Vendedor_11     
+    pyautogui.click(x=998, y=447) #Filtro_Vendedor
+    pyautogui.write("kemilly")
+    pyautogui.press('enter', presses=2, interval=0.8)
+    time.sleep(1)
+
+    
+        # PROCESSAR_EXPORTAR
+    pyautogui.hotkey('alt', 'p')
+    time.sleep(4)
+    pyautogui.hotkey('alt', 'h')
+    pyautogui.press('enter')
+    time.sleep(0.6)
+    pyautogui.hotkey('ctrl', 'a')
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    print("Salvando Vendedor_11...")
+    caminho_ods_11 = Vendedores["11"]
+    manipular_janela_windows(caminho_ods_11)
+    time.sleep(0.6)
+    
+    pyautogui.press('enter', presses=2, interval=0.6)
+    time.sleep(0.8)
+    pyautogui.click(x=612, y=241) #Aba_Filtros
+    time.sleep(0.8)
+    pyautogui.click(x=777, y=450) #caixa_Vendedor
+    pyautogui.press('delete')
+    time.sleep(0.6)    
+    
+    
+    print("📊 Abrindo relatório_12...")
+    
+         # RElatorios_Vendedor_12     
+    pyautogui.click(x=998, y=447) #Filtro_Vendedor
+    pyautogui.write("glaucia")
+    pyautogui.press('enter', presses=2, interval=0.8)
+    time.sleep(1)
+
+    
+        # PROCESSAR_EXPORTAR
+    pyautogui.hotkey('alt', 'p')
+    time.sleep(4)
+    pyautogui.hotkey('alt', 'h')
+    pyautogui.press('enter')
+    time.sleep(0.6)
+    pyautogui.hotkey('ctrl', 'a')
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    print("Salvando Vendedor_12...")
+    caminho_ods_12 = Vendedores["12"]
+    manipular_janela_windows(caminho_ods_12)
+    time.sleep(0.6)
+    
+    pyautogui.press('enter', presses=2, interval=0.6)
+    time.sleep(0.8)
+    pyautogui.click(x=612, y=241) #Aba_Filtros
+    time.sleep(0.8)
+    pyautogui.click(x=777, y=450) #caixa_Vendedor
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    
+    
+    print("📊 Abrindo relatório_14...")
+    
+         # RElatorios_Vendedor_13     
+    pyautogui.click(x=998, y=447) #Filtro_Vendedor
+    pyautogui.write("capital atacadista")
+    pyautogui.press('enter')
+    time.sleep(1)
+    pyautogui.press('down')
+    pyautogui.press('enter')
+    time.sleep(1)
+
+    
+        # PROCESSAR_EXPORTAR
+    pyautogui.hotkey('alt', 'p')
+    time.sleep(6)
+    pyautogui.hotkey('alt', 'h')
+    pyautogui.press('enter')
+    time.sleep(0.7)
+    pyautogui.hotkey('ctrl', 'a')
+    pyautogui.press('delete')
+    time.sleep(0.6)
+    
+    print("Salvando Vendedor_14...")
+    caminho_ods_14 = Vendedores["14"]
+    manipular_janela_windows(caminho_ods_14)
+    time.sleep(0.6)
+    
+    pyautogui.press('enter', presses=2, interval=0.6)
+    time.sleep(0.8)
+    pyautogui.click(x=612, y=241) #Aba_Filtros
+    time.sleep(0.8)
+    pyautogui.click(x=777, y=450) #caixa_Vendedor
+    pyautogui.press('delete')
+    time.sleep(0.6)
+
+    print("Finalizado.")
+
+  
+    # EXECUÇÃO
+    # ============================================================
+if __name__ == "__main__":
+    executar()
