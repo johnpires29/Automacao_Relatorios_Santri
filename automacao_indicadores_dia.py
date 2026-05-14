@@ -97,8 +97,6 @@ def executar_automacao():
     time.sleep(5)
 
     # LOGIN
-    pyautogui.press('enter')
-    time.sleep(0.5)
     pyautogui.write("3532")
     pyautogui.press('tab')
     pyautogui.write("kelly08")

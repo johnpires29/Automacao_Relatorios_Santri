@@ -10,32 +10,18 @@ from pywinauto import Application
 # ============================================================
 # 1. CONFIGURAÇÃO DE CAMINHOS
 # ============================================================
-
-# ERP
 PATH_ERP = r"C:\Santri\adm.exe"
-
-# Caminho base:
-# script.py estará dentro:
-# RELATORIOS_DIARIOS\1.Automacoes\
-
-# parent  -> 1.Automacoes
-# parent.parent -> RELATORIOS_DIARIOS
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-
-# Arquivo de marcas
+BASE_DIR = r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS"
 PATH_MARCAS = r"C:\Users\capital\Desktop\JOHN\2. LISTAS PARA RELATORIOS\MARCAS_SUV_SW.txt"
 
-# ================= RELATÓRIOS =================
-
 Relatorios = {
-    "1": BASE_DIR / "PEDIDOS_DIA.ods",
-    "2": BASE_DIR / "GERAL_DIA.ods",
-    "3": BASE_DIR / "REL_PTS_DIA.ods",
-    "4": BASE_DIR / "GERAL_AGREG_DIA.ods",
+
+    "1": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PEDIDOS_DIA.ods",
+    "2": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\GERAL_DIA.ods",
+    "3": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\REL_PTS_DIA.ods",
+    "4": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\GERAL_AGREG_DIA.ods",
 }
 
-# ================= XML ODS =================
 
 NS = {
     "table": "urn:oasis:names:tc:opendocument:xmlns:table:1.0",
@@ -62,7 +48,7 @@ def ler_celula(cell):
             return " ".join((p.text or "") for p in partes).strip()
     except Exception:
         pass
-    return ""
+    return "vars"
 
 def converter_ods_para_xlsx(nome_base):
 
@@ -142,8 +128,6 @@ def executar_automacao():
     time.sleep(6)
 
     # LOGIN
-    pyautogui.press('enter')
-    time.sleep(0.3)
     pyautogui.write("3532")
     pyautogui.press('tab')
     pyautogui.write("kelly08")

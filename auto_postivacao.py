@@ -30,7 +30,7 @@ Vendedores = {
     "10": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\10. PALOMA_4387.ods",
     "11": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\11. KEMILLY_4874.ods",
     "12": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\12. GLAUCIA_4932.ods",
-    "13": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\13. GUSTAVO (CAPITAL)_4943.ods,
+    "13": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\13. GUSTAVO (CAPITAL)_4943.ods",
     "16": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\16. CAPITAL.ods",
 }
 
@@ -50,8 +50,6 @@ def executar():
     time.sleep(5)
 
     # LOGIN #
-    pyautogui.press('enter')
-    time.sleep(0.8)
     pyautogui.write("3532")
     pyautogui.press('tab')
     pyautogui.write("kelly08")
@@ -72,11 +70,11 @@ def executar():
     # DATArs\Deskt
     pyautogui.click(x=1007, y=369)
     time.sleep(1)
-    pyautogui.write('01 04 2026')
+    pyautogui.write('01 05 2026')
     pyautogui.press('enter')
 
     time.sleep(0.6)
-    pyautogui.write('30 04 2026')
+    pyautogui.write('11 05 2026')
     pyautogui.press('enter')
 
     # AGRUPADOR

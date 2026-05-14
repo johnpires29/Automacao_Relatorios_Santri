@@ -27,7 +27,7 @@ Vendedores = {
     "8": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\8. CUNHA_4928.ods",
     "9": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\9. THALITA_3706.ods",
     "10": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\10. PALOMA_4387.ods",
-    "11": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\11. KEMILLY_4874.ods",
+    "11": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\11. GUSTAVO (CAPITAL)_4943.ods",
     "12": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\12. GLAUCIA_4932.ods",
     "14": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\BASE CLIENTES\14. CAPITAL_715.ods",
 }
@@ -46,8 +46,6 @@ def executar():
     time.sleep(6)
 
     # LOGIN
-    pyautogui.press('enter')
-    time.sleep(0.8)
     pyautogui.write("3532")
     pyautogui.press('tab')
     pyautogui.write("kelly08")
@@ -399,7 +397,7 @@ def executar():
     
          # RElatorios_Vendedor_11     
     pyautogui.click(x=998, y=447) #Filtro_Vendedor
-    pyautogui.write("kemilly")
+    pyautogui.write("GUSTAVO FARIAS")
     pyautogui.press('enter', presses=2, interval=0.8)
     time.sleep(1)
 
