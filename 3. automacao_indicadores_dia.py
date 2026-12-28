@@ -1,4 +1,5 @@
 import os
+import sys
 import time
 import zipfile
 import xml.etree.ElementTree as ET
@@ -7,7 +8,7 @@ import pyautogui
 from pywinauto import Application
 
 # ============================================================
-# 1. CONFIGURAÇÃO DE CAMINHOS
+# 1. CONFIGURAÇÃO DE CAMINHOS 
 # ============================================================
 PATH_ERP = r"C:\Santri\adm.exe"
 BASE_DIR = r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS"
@@ -21,7 +22,6 @@ Relatorios = {
     "5": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\GERAL_MES.ods",
     "6": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\REL_PTS_MES.ods",
     "7": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\GERAL_AGREG_MES.ods",
-
 }
 
 NS = {
@@ -30,7 +30,7 @@ NS = {
     "text":  "urn:oasis:names:tc:opendocument:xmlns:text:1.0",
 }
 
-# ============================================================
+# ===========================================================
 # 2. CONVERSÃO ODS → XLSX
 # ============================================================
 def ler_celula(cell):
@@ -80,9 +80,9 @@ def converter_ods_para_xlsx(nome_base):
     except Exception as e:
         print(f"❌ Erro ao converter {nome_base}: {e}")
 
-# ============================================================
+# ======================================
 # 3. AUTOMAÇÃO ERP
-# ============================================================
+# ======================================
 def manipular_janela_windows(caminho):
     time.sleep(0.6)
     pyautogui.write(caminho)
@@ -96,16 +96,16 @@ def executar_automacao():
     os.startfile(PATH_ERP)
     time.sleep(5)
 
-    # LOGIN
+    # LOGIN E SENHA ALTERÁVEIS, VERIFICAR ANTES DE EXECUTAR.
     pyautogui.write("3532")
     pyautogui.press('tab')
-    pyautogui.write("kelly08")
+    pyautogui.write("kelly003")
     pyautogui.press('enter')
     time.sleep(6)
 
-    # ========================================================
+    # ======================================
     # RELATÓRIO 1_Pedidos_dia
-    # ========================================================
+    # ======================================
     print("📊 Relatório 1...")
 
     pyautogui.hotkey('alt', 'r')
@@ -156,7 +156,7 @@ def executar_automacao():
     pyautogui.write('capital atacadista')
     pyautogui.press('enter')
     time.sleep(0.2)
-    pyautogui.press('down')
+    pyautogui.press('down', presses=2)
     pyautogui.press('enter')
     time.sleep(0.3)
     pyautogui.click(x=952, y=280)
@@ -179,7 +179,6 @@ def executar_automacao():
     manipular_janela_windows(caminho_ods_1)
     time.sleep(0.6)
     
-
     pyautogui.press('enter')
     time.sleep(2)
     pyautogui.press('enter')
@@ -187,7 +186,7 @@ def executar_automacao():
             
     # ======================================
     # RELATÓRIO 2_Litros_dia
-    # ========================================
+    # ======================================
     print("📊 Relatório 2...")
 
     pyautogui.hotkey('alt', 'r')
@@ -209,7 +208,7 @@ def executar_automacao():
     pyautogui.press('enter')
     time.sleep(1)
 
-    # DATA FINAL
+    # DATA FINAL_2
     pyautogui.click(x=1104, y=371)
     time.sleep(0.3)
     pyautogui.press('h')
@@ -226,11 +225,11 @@ def executar_automacao():
     pyautogui.write('capital atacadista')
     pyautogui.press('enter')
     time.sleep(0.4)
-    pyautogui.press('down')
+    pyautogui.press('down', presses=2)
     pyautogui.press('enter')
-    pyautogui.sleep(0.4)
+    time.sleep(0.4)
     pyautogui.click(x=960, y=475)   
-    pyautogui.sleep(0.4)
+    time.sleep(0.4)
     
     # Depart_venda
     pyautogui.click(x=979, y=810)
@@ -289,6 +288,7 @@ def executar_automacao():
     pyautogui.press('delete')
     time.sleep(0.5)
     
+    
     print("Salvando Rel_3...")
     caminho_ods_3 = Relatorios["3"]
     manipular_janela_windows(caminho_ods_3)
@@ -298,7 +298,6 @@ def executar_automacao():
     pyautogui.press('enter')       
     time.sleep(1)   
     pyautogui.press('enter')
-    
 
     # ===================================
     # RELATÓRIO 4_AGREG_DIA
@@ -307,6 +306,7 @@ def executar_automacao():
     pyautogui.click(x=613, y=224)
     time.sleep(0.2)
     pyautogui.click(x=983, y=808)
+    
     
     # PROCESSAR_EXPORTAR_3
     pyautogui.hotkey('alt', 'p')
@@ -350,7 +350,6 @@ def executar_automacao():
     pyautogui.press('enter')
     time.sleep(0.3)
     
-    
     # ======================================
     # RELATÓRIO 5_Litros_Mes
     # =======================================
@@ -373,7 +372,6 @@ def executar_automacao():
     time.sleep(0.8)
     pyautogui.press('enter')
     
-    
     # ===================================
     # RELATÓRIO 2_PTS_MES
     # ===================================
@@ -393,15 +391,17 @@ def executar_automacao():
     pyautogui.press('enter')        
     time.sleep(1)   
     pyautogui.press('enter')
-    
 
     # ===================================
     # RELATÓRIO 3_AGREG_MES
     # ===================================
     
-    pyautogui.click(x=613, y=224)  #Aba_Produtos
+    pyautogui.click(x=610, y=220)
+    time.sleep(0.3)
+    pyautogui.click(x=778, y=326)
+    time.sleep(0.3)
+    pyautogui.click(x=986, y=812)
     time.sleep(0.2)
-    pyautogui.click(x=983, y=808)
     
     # PROCESSAR_EXPORTAR_3
     pyautogui.hotkey('alt', 'p')
@@ -414,19 +414,29 @@ def executar_automacao():
     print("Salvando Rel_7...")
     caminho_ods_7 = Relatorios["7"]
     manipular_janela_windows(caminho_ods_7)
+    
     time.sleep(0.6)
 
     pyautogui.press('enter')
     time.sleep(1)
     pyautogui.press('enter')
-    
+   
 
     # ========================================================
     # CONVERSÃO
     # ========================================================
     print("🔄 Convertendo arquivos...")
     converter_ods_para_xlsx("PEDIDOS_DIA")
-    converter_ods_para_xlsx("GERAL_DIA")   
+    converter_ods_para_xlsx("GERAL_DIA")
+    converter_ods_para_xlsx("REL_PTS_DIA")
+    converter_ods_para_xlsx("GERAL_AGREG_DIA")
+    converter_ods_para_xlsx("GERAL_MES") 
+    converter_ods_para_xlsx("REL_PTS_MES")  
+    converter_ods_para_xlsx("GERAL_AGREG_MES")    
+    
+    print("Abrindo Planilha...")
+    time.sleep(0.5)
+    os.startfile(r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\2. INDICADORES_MENSAL\12. DEZEMBRO_2026\12. INDICADORES_DEZ_2026.xlsm")
 
     print("✅ FINALIZADO COM SUCESSO!")
 

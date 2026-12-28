@@ -5,7 +5,6 @@ import xml.etree.ElementTree as ET
 import openpyxl
 import pyautogui
 
-
 # ================= CONFIG =================
 pyautogui.FAILSAFE = True
 pyautogui.PAUSE = 0.2
@@ -20,23 +19,22 @@ PATH_MARCAS = r"C:\Users\capital\Desktop\JOHN\2. LISTAS PARA RELATORIOS\MARCAS_S
 Vendedores = {
     "1": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\1. DEBORAH_4612.ods",
     "2": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\2. NEUBER_4054.ods",
-    "3": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\3. TAYNARA_3385.ods",
-    "4": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\4. EZEQUIEL(CAPITAL ATACADISTA)_4930.ods",
+    "3": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\3. CLARIS_5160.ods",
+    "4": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\4. YAGO_5099.ODS",
     "5": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\5. JUSCELIA(VENDEDOR CAPITAL)_3381.ods",
-    "6": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\6. ROGERIO_4931.ods",
+    #"6": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\6. EZEQUIEL(CAPITAL ATACADISTA)_4930.ods",
     "7": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\7. MALU_3357.ods",
-    "8": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\8. CUNHA_4928.ods",
+    "8": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\8. GUSTAVO (CAPITAL)_4943.ods",
     "9": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\9. THALITA_3706.ods",
     "10": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\10. PALOMA_4387.ods",
-    "11": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\11. KEMILLY_4874.ods",
-    "12": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\12. GLAUCIA_4932.ods",
-    "13": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\13. GUSTAVO (CAPITAL)_4943.ods",
+    #"11": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\11. ISABELA_5096.ods",
+    "12": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\12. CRISTINA_5108.ods",
+    #"13": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\13. YAGO_5099.ods",
     "16": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\PST_POR_CONSULTOR\16. CAPITAL.ods",
 }
 
-
-
 # ================= FUNÇÕES =================
+
 def manipular_janela_windows(caminho):
     time.sleep(1)
     pyautogui.write(caminho)
@@ -49,12 +47,12 @@ def executar():
     os.startfile(PATH_ERP)
     time.sleep(5)
 
-    # LOGIN #
+    # LOGIN # LOGIN E SENHA ALTERÁVEIS, VERIFICAR ANTES DE EXECUTAR.
     pyautogui.write("3532")
-    pyautogui.press('tab')
-    pyautogui.write("kelly08")
+    pyautogui.press('tab') 
+    pyautogui.write("kelly003") 
     pyautogui.press('enter')
-    time.sleep(6)
+    time.sleep(6.6)
 
     print("📊 Abrindo relatório...")
 
@@ -70,11 +68,11 @@ def executar():
     # DATArs\Deskt
     pyautogui.click(x=1007, y=369)
     time.sleep(1)
-    pyautogui.write('01 05 2026')
+    pyautogui.write('01 12 2026')
     pyautogui.press('enter')
 
     time.sleep(0.6)
-    pyautogui.write('11 05 2026')
+    pyautogui.write('23 12 2026')
     pyautogui.press('enter')
 
     # AGRUPADOR
@@ -87,7 +85,7 @@ def executar():
     pyautogui.press('enter', presses=2)
     time.sleep(1)
 
-    # DEPARTAMENTO
+    #DEPARTAMENTO
     pyautogui.click(x=979, y=810)
     pyautogui.write("vendas capital")
     pyautogui.press('enter', presses=2)
@@ -159,13 +157,13 @@ def executar():
     
     
     # ===== Vendedor_3 ======
-
+    
     pyautogui.click(x=610, y=223) #Aba_Filtro
     pyautogui.click(x=615, y=325) #Aba_Vendas
     pyautogui.click(x=744, y=495) #Apagar_vendedor
     pyautogui.press('delete')
     pyautogui.click(x=978, y=491) #Pesquisar_Vendedor
-    pyautogui.write("taynara")
+    pyautogui.write("CLARIS")
     pyautogui.press('enter', presses=2, interval=0.5)
     time.sleep(0.6)
     
@@ -186,7 +184,7 @@ def executar():
     
     pyautogui.press('enter', presses=2, interval=0.6)
     time.sleep(0.8)
-    
+   
     
     # ===== Vendedor_4 ======
 
@@ -195,9 +193,9 @@ def executar():
     pyautogui.click(x=744, y=495) #Apagar_vendedor
     pyautogui.press('delete')
     pyautogui.click(x=978, y=491) #Pesquisar_Vendedor
-    pyautogui.write("ezequiel de oliveira")
+    pyautogui.write("YAGO LOPES")
     pyautogui.press('enter', presses=2, interval=0.5)
-    time.sleep(0.6)
+    time.sleep(0.8)
     
         # PROCESSAR_EXPORTAR
     pyautogui.hotkey('alt', 'p')
@@ -218,8 +216,8 @@ def executar():
     time.sleep(0.8)
     
     
-        # ===== Vendedor_5 ======
-
+    # ===== Vendedor_5 ======
+    
     pyautogui.click(x=610, y=223) #Aba_Filtro
     pyautogui.click(x=615, y=325) #Aba_Vendas
     pyautogui.click(x=744, y=495) #Apagar_vendedor
@@ -229,7 +227,7 @@ def executar():
     pyautogui.press('enter', presses=2, interval=0.5)
     time.sleep(0.6)
     
-        # PROCESSAR_EXPORTAR
+    # PROCESSAR_EXPORTAR
     pyautogui.hotkey('alt', 'p')
     time.sleep(3.5)
     pyautogui.hotkey('alt', 'l')
@@ -247,19 +245,19 @@ def executar():
     pyautogui.press('enter', presses=2, interval=0.6)
     time.sleep(0.8)
     
-    
-    # ===== Vendedor_6 ======
-
+ 
+        # ===== Vendedor_6 ======
+    """
     pyautogui.click(x=610, y=223) #Aba_Filtro
     pyautogui.click(x=615, y=325) #Aba_Vendas
     pyautogui.click(x=744, y=495) #Apagar_vendedor
     pyautogui.press('delete')
     pyautogui.click(x=978, y=491) #Pesquisar_Vendedor
-    pyautogui.write("rogerio leal")
+    pyautogui.write("ezequiel de oliveira")
     pyautogui.press('enter', presses=2, interval=0.5)
     time.sleep(0.6)
     
-        # PROCESSAR_EXPORTAR
+    # PROCESSAR_EXPORTAR
     pyautogui.hotkey('alt', 'p')
     time.sleep(3.5)
     pyautogui.hotkey('alt', 'l')
@@ -276,10 +274,9 @@ def executar():
     
     pyautogui.press('enter', presses=2, interval=0.6)
     time.sleep(0.8)
+    """
+        # ===== Vendedor_7 ======
     
-    
-     # ===== Vendedor_7 ======
-
     pyautogui.click(x=610, y=223) #Aba_Filtro
     pyautogui.click(x=615, y=325) #Aba_Vendas
     pyautogui.click(x=744, y=495) #Apagar_vendedor
@@ -289,7 +286,7 @@ def executar():
     pyautogui.press('enter', presses=2, interval=0.5)
     time.sleep(0.6)
     
-        # PROCESSAR_EXPORTAR
+    # PROCESSAR_EXPORTAR
     pyautogui.hotkey('alt', 'p')
     time.sleep(3.5)
     pyautogui.hotkey('alt', 'l')
@@ -306,6 +303,7 @@ def executar():
     
     pyautogui.press('enter', presses=2, interval=0.6)
     time.sleep(0.8)
+    
             
      # ===== Vendedor_8 ======      
     pyautogui.click(x=610, y=223) #Aba_Filtro
@@ -313,7 +311,7 @@ def executar():
     pyautogui.click(x=744, y=495) #Apagar_vendedor
     pyautogui.press('delete')
     pyautogui.click(x=978, y=491) #Pesquisar_Vendedor
-    pyautogui.write("mateus cunha")
+    pyautogui.write("gustavo farias")
     pyautogui.press('enter', presses=2, interval=0.5)
     time.sleep(0.6)
     
@@ -391,13 +389,14 @@ def executar():
     pyautogui.press('enter', presses=2, interval=0.6)
     time.sleep(0.8)
     
+    """
         # ===== Vendedor_11 ======
     pyautogui.click(x=610, y=223) #Aba_Filtro
     pyautogui.click(x=615, y=325) #Aba_Vendas
     pyautogui.click(x=744, y=495) #Apagar_vendedor
     pyautogui.press('delete')
     pyautogui.click(x=978, y=491) #Pesquisar_Vendedor
-    pyautogui.write("kemilly")
+    pyautogui.write("isabela lopes")
     pyautogui.press('enter', presses=2, interval=0.5)
     time.sleep(0.6)
     
@@ -418,7 +417,7 @@ def executar():
     
     pyautogui.press('enter', presses=2, interval=0.6)
     time.sleep(0.8) 
-    
+    """
     
         # ===== Vendedor_12 ======
     pyautogui.click(x=610, y=223) #Aba_Filtro
@@ -426,7 +425,7 @@ def executar():
     pyautogui.click(x=744, y=495) #Apagar_vendedor
     pyautogui.press('delete')
     pyautogui.click(x=978, y=491) #Pesquisar_Vendedor
-    pyautogui.write("glaucia")
+    pyautogui.write("cristina magalhaes")
     pyautogui.press('enter', presses=2, interval=0.5)
     time.sleep(0.6)
     
@@ -448,14 +447,14 @@ def executar():
     pyautogui.press('enter', presses=2, interval=0.6)
     time.sleep(0.8)
     
-    
-    # ===== Vendedor_13 ======
+    """
+            # ===== Vendedor_13 ======
     pyautogui.click(x=610, y=223) #Aba_Filtro
     pyautogui.click(x=615, y=325) #Aba_Vendas
     pyautogui.click(x=744, y=495) #Apagar_vendedor
     pyautogui.press('delete')
     pyautogui.click(x=978, y=491) #Pesquisar_Vendedor
-    pyautogui.write("gustavo farias")
+    pyautogui.write("????? ")
     pyautogui.press('enter', presses=2, interval=0.5)
     time.sleep(0.6)
     
@@ -476,9 +475,9 @@ def executar():
     
     pyautogui.press('enter', presses=2, interval=0.6)
     time.sleep(0.8)
+    """
     
-    
-        # ===== Vendedor_16 ======
+    # ===== Vendedor_16 ======
     pyautogui.click(x=610, y=223) #Aba_Filtro
     pyautogui.click(x=615, y=325) #Aba_Vendas
     pyautogui.click(x=744, y=495) #Apagar_vendedor
@@ -488,7 +487,7 @@ def executar():
     pyautogui.write("capital atacadista")
     pyautogui.press('enter')
     time.sleep(0.3)
-    pyautogui.press('down')
+    pyautogui.press('down', presses=2)
     pyautogui.press('enter')
     time.sleep(0.6)
     
@@ -509,8 +508,9 @@ def executar():
     
     pyautogui.press('enter', presses=2, interval=0.6)
     time.sleep(0.8)
+
     
-    
+    print("Finalizado! ✅")
   
      # EXECUÇÃO
     # ============================================================

@@ -7,11 +7,11 @@ import pyautogui
 from pathlib import Path
 from pywinauto import Application
 
-# ============================================================
+# =============================================
 # 1. CONFIGURAÇÃO DE CAMINHOS
-# ============================================================
+# =============================================
 PATH_ERP = r"C:\Santri\adm.exe"
-BASE_DIR = r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS"
+BASE_DIR = Path(r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS")
 PATH_MARCAS = r"C:\Users\capital\Desktop\JOHN\2. LISTAS PARA RELATORIOS\MARCAS_SUV_SW.txt"
 
 Relatorios = {
@@ -22,7 +22,6 @@ Relatorios = {
     "4": r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\3. RELATORIOS_DIARIOS\GERAL_AGREG_DIA.ods",
 }
 
-
 NS = {
     "table": "urn:oasis:names:tc:opendocument:xmlns:table:1.0",
     "office": "urn:oasis:names:tc:opendocument:xmlns:office:1.0",
@@ -32,14 +31,6 @@ NS = {
 # ============================================================
 # 2. CONVERSÃO ODS → XLSX
 # ============================================================
-def ler_celula(cell):
-    try:
-        partes = cell.findall(".//text:p", NS)
-        if partes:
-            return " ".join((p.text or "") for p in partes).strip()
-    except Exception:
-        pass
-    return ""
 
 def ler_celula(cell):
     try:
@@ -48,7 +39,7 @@ def ler_celula(cell):
             return " ".join((p.text or "") for p in partes).strip()
     except Exception:
         pass
-    return "vars"
+    return ""
 
 def converter_ods_para_xlsx(nome_base):
 
@@ -127,13 +118,12 @@ def executar_automacao():
     os.startfile(PATH_ERP)
     time.sleep(6)
 
-    # LOGIN
+    # LOGIN # LOGIN E SENHA ALTERÁVEIS, VERIFICAR ANTES DE EXECUTAR.
     pyautogui.write("3532")
     pyautogui.press('tab')
-    pyautogui.write("kelly08")
+    pyautogui.write("kelly003")
     pyautogui.press('enter')
-    time.sleep(6)
-    
+    time.sleep(6.6)
     
     # ========================================================
     # RELATÓRIO 1_Pedidos_dia
@@ -188,7 +178,7 @@ def executar_automacao():
     pyautogui.write('capital atacadista')
     pyautogui.press('enter')
     time.sleep(0.5)
-    pyautogui.press('down')
+    pyautogui.press('down', presses=2)
     pyautogui.press('enter')
     time.sleep(0.5)
     pyautogui.click(x=952, y=280)
@@ -218,9 +208,11 @@ def executar_automacao():
     pyautogui.press('enter')
     time.sleep(2)
     
-    # ======================================
+    # =================================
     # RELATÓRIO 2_Litros_dia
-    # ========================================
+    
+    
+    # =================================
     print("📊 Relatório 2...")
 
     pyautogui.hotkey('alt', 'r')
@@ -259,11 +251,11 @@ def executar_automacao():
     pyautogui.write('capital atacadista')
     pyautogui.press('enter')
     time.sleep(0.4)
-    pyautogui.press('down')
+    pyautogui.press('down', presses=2)
     pyautogui.press('enter')
-    pyautogui.sleep(0.4)
+    time.sleep(0.4)
     pyautogui.click(x=960, y=475)   
-    pyautogui.sleep(0.4)
+    time.sleep(0.4)
     
     # Depart_venda
     pyautogui.click(x=979, y=810)
@@ -309,9 +301,9 @@ def executar_automacao():
     pyautogui.press('enter')
     time.sleep(1)
     
-  # ===================================
+  # =================================
     # RELATÓRIO 3_PTS_DIA
-    # ===================================
+    # ===============================
     
     # PROCESSAR_EXPORTAR_3
     pyautogui.hotkey('alt', 'l')
@@ -333,9 +325,9 @@ def executar_automacao():
     pyautogui.press('enter')
     
 
-    # ===================================
+    # ==============================
     # RELATÓRIO 4_AGREG_DIA
-    # ===================================
+    # ==============================
     
     pyautogui.click(x=613, y=224)
     time.sleep(0.2)
@@ -358,6 +350,8 @@ def executar_automacao():
     time.sleep(1)
     pyautogui.press('enter')
     time.sleep(0.5)
+    
+
 
     # ========================================================
     # CONVERSÃO
@@ -370,9 +364,9 @@ def executar_automacao():
     
     print("Abrindo Planilha...")
     time.sleep(0.6)
-    os.startfile(r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\2. INDICADORES_MENSAL\5. MAIO_2026\5. INDICADORES_MAI_2026.xlsm")   
+    os.startfile(r"C:\Users\capital\Desktop\JOHN\1. INDICADORES\2. INDICADORES_MENSAL\12. DEZEMBRO_2026\12. INDICADORES_DEZ_2026.xlsm")
 
-    print("✅ FINALIZADO COM SUCESSO!") 
+    print("✅ FINALIZADO COM SUCESSO!")
 
     # ============================================================
     # EXECUÇÃO
@@ -380,4 +374,3 @@ def executar_automacao():
 if __name__ == "__main__":
     executar_automacao()
     
-      

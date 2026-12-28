@@ -1,0 +1,14 @@
+# ignora tudo
+*
+# permite entrar nas subpastas
+!*/
+# libera só os códigos
+!*.py
+!*.bat
+!*.sql
+!requirements.txt
+!.gitignore
+# ignora o ambiente virtual e o cache
+.venv/
+__pycache__/
+!README.md
